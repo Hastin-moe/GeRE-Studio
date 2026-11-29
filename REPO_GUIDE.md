@@ -1,0 +1,23 @@
+# Repository Guide (`Photo-cull-GeRE`)
+
+This private repository stores **documentation, architecture whitepapers, beta-testing records, and GitHub Release binaries** for **`PhotocullGeRE`** (`Photo-cull-GeRE`, macOS Apple Silicon).
+
+## Repository Separation
+
+| Repository | Visibility | Purpose |
+| --- | :-: | --- |
+| **`Hastin-moe/Photo-cull-GeRE`** *(this repo)* | Private | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.). Contains **zero source code** and **zero secrets/passcodes**. |
+| **`Hastin-moe/Photo-cull-GeRE-src`** | Private | Complete `PhotocullGeRE` source code, 3D LUT assets, ONNX detection models, build scripts, and 18 automated test suites. |
+| **`Hastin-moe/photo-cull-film`** | Public (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app`), licensed under GNU GPL v3.0 or later. Strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
+
+## Directory Overview
+
+| Path | Description |
+| --- | --- |
+| `README.md` | Project overview, key capabilities, and Pre-A G2 quick installation |
+| `ARCHITECTURE.md` | Apple Silicon heterogeneous engine, single-port gateway, WebGL2/MLX, and Protocol v1.1 specification |
+| `CHANGELOG.md` | Complete release changelog and real-hardware benchmark records |
+| `LICENSE` | Proprietary license notice and third-party / GPLv3 plugin boundary statement |
+| `docs/RELEASE-Pre-A.md` | Pre-A stage release notes and upgrade guide |
+| `docs/WORKLOG.md` | Engineering milestone worklog and verification summary |
+| `beta-testing/` | Beta test plan, tester guide, version log, feedback log, and access record template (no real keys or passcodes) |
