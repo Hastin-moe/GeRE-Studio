@@ -1,6 +1,6 @@
 # Companion Plugin Module: `Photo-cull-GeRE-film` (`1.0-beta-GeRE`)
 
-**`Photo-cull-GeRE-film`** (`PhotoCullFilm.app`, standalone repository `Hastin-moe/Photo-cull-GeRE-film` — **scheduled for upcoming public open-source release under GPLv3**; complete corresponding source is already bundled in Release Option B's `photo-cull-film-plugin-GPLv3/` folder) is the standalone, process-isolated **Spectral Film Lab** plugin module of the **`PhotocullGeRE`** studio (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`).
+**`Photo-cull-GeRE-film`** (`PhotoCullFilm.app`, public GPLv3 repository at **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)**) is the standalone, process-isolated **Spectral Film Lab** plugin module of the **`PhotocullGeRE`** studio (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`).
 
 ---
 

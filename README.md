@@ -44,7 +44,7 @@ We gratefully acknowledge and pay tribute to the foundational design, photograph
    - Supports up to **500 MP** pixel-shift images and gracefully skips 0-byte cloud placeholder files.
 2. **Spring-Animated Flow Cards & Native Studio Review**:
    - Seamless state sharing between guided **Flow Cards** and the **Pro Sidebar**; supports both Social Quick Picks (8/16/32 frames) and 10-point Full Culling (Claude, ChatGPT, Gemini, Grok, DeepSeek, or local Ollama).
-   - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [Photo-cull-GeRE-film](docs/FILM_LAB_MODULE.md) (`⌘F`, GPLv3 process-isolated; standalone open-source repository scheduled for upcoming public release).
+   - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (`⌘F`, open-source GPLv3 process-isolated plugin).
 3. **WebGL2 60fps Floating-Point Darkroom & MLX Metal Export**:
    - `~1.2 ms · GPU` real-time `RGBA16F` linear ProPhoto shader pipeline with 18% neutral gray surround (`B`), highlight/shadow clipping zebras (`J`), **real-time `sRGB Gamut Warning (G)`**, live current-photo thumbnails for 39 built-in `.cube` 3D LUTs, and LRU instant photo switching (`0.10 ms` cache hit).
 4. **Zero-Write Camera Card (`DCIM`) Safety & Hybrid Video Archiving**:
@@ -54,9 +54,9 @@ We gratefully acknowledge and pay tribute to the foundational design, photograph
 
 ---
 
-## Companion Plugin Module: `Photo-cull-GeRE-film` (Spectral Film Lab · GPLv3 · Upcoming Open-Source Release)
+## Companion Plugin Module: `Photo-cull-GeRE-film` (Spectral Film Lab · Public GPLv3)
 
-Designed as a **process-isolated plugin module** (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`), **`Photo-cull-GeRE-film`** (`PhotoCullFilm.app`, version **`1.0-beta-GeRE`**) brings physically based spectral film development powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** (Andrea Volpato) directly into `PhotocullGeRE` while keeping strict GPLv3 / proprietary isolation. The dedicated standalone repository (`Hastin-moe/Photo-cull-GeRE-film`) is **slated for upcoming public open-source release**; in the meantime, the complete corresponding GPLv3 source code is already included in the **Option B (`Lite`)** release package (`photo-cull-film-plugin-GPLv3/`). See **[docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)** for full technical details.
+Designed as a **process-isolated plugin module** (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`), **[`Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** (`PhotoCullFilm.app`, version **`1.0-beta-GeRE`**) brings physically based spectral film development powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** (Andrea Volpato) directly into `PhotocullGeRE` while keeping strict GPLv3 / proprietary isolation. The complete GPLv3 source code is publicly available at **[github.com/Hastin-moe/Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** (and also bundled in Release Option B's `photo-cull-film-plugin-GPLv3/`). See **[docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)** for full technical details.
 
 - **Zero-Config Dual-App Discovery**: Place `PhotocullGeRE.app` and `PhotoCullFilm.app` together in `/Applications` — `PhotocullGeRE` discovers the standalone plugin automatically via Protocol v1 (`plugin-manifest.json`), with zero CLI setup and zero code coupling.
 - **4-Stage Zero-Chroma-Noise Photochemical Engine**:
@@ -96,4 +96,4 @@ xattr -dr com.apple.quarantine /Applications/PhotocullGeRE.app
 
 `PhotocullGeRE` (`Photo-cull-GeRE`) is proprietary software (`Copyright (c) 2026 Hastin-moe. All rights reserved.`). See [LICENSE](LICENSE).
 
-The companion Film Lab (`Photo-cull-GeRE-film` / `PhotoCullFilm.app`, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation. Its standalone repository (`Hastin-moe/Photo-cull-GeRE-film`) is **scheduled for upcoming public open-source release**, and the complete corresponding GPLv3 source code for `1.0-beta-GeRE` is immediately available inside the **Option B (`Lite`)** release archive (`photo-cull-film-plugin-GPLv3/`).
+The companion Film Lab (`Photo-cull-GeRE-film` / `PhotoCullFilm.app`, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full public source code at [`https://github.com/Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film).
