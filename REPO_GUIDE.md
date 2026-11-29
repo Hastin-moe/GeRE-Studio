@@ -19,5 +19,6 @@ This private repository stores **documentation, architecture whitepapers, beta-t
 | `CHANGELOG.md` | Complete release changelog and real-hardware benchmark records |
 | `LICENSE` | Proprietary license notice and third-party / GPLv3 plugin boundary statement |
 | `docs/RELEASE-Pre-A.md` | Pre-A stage release notes and upgrade guide |
+| `docs/FILM_LAB_MODULE.md` | Companion `Photo-cull-GeRE-film` (`1.0-beta-GeRE`) plugin architecture, tribute & photochemical upgrades |
 | `docs/WORKLOG.md` | Engineering milestone worklog and verification summary |
 | `beta-testing/` | Beta test plan, tester guide, version log, feedback log, and access record template (no real keys or passcodes) |

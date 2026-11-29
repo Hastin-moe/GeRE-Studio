@@ -3,6 +3,7 @@
 **`PhotocullGeRE`** (`Photo-cull-GeRE`) is an Apple Silicon-native photography culling, DIT ingest, and real-time color grading studio built for **macOS 13+ (`arm64`, M1–M4)**. Powered by a unified single-port local gateway, it integrates **Local + Vision LLM Culling**, **Native Burst & Eye-Focus Review**, **WebGL2 60fps `RGBA16F` Darkroom Editing**, and **Protocol v1.1 Spectral Film Lab integration** into one zero-chroma neutral-gray workspace (`⌘1 / ⌘2 / ⌘3`).
 
 - **Architecture Whitepaper**: [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Film Lab Plugin Module (`1.0-beta-GeRE`)**: [docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)
 - **Changelog & Benchmarks**: [CHANGELOG.md](CHANGELOG.md)
 - **Pre-A Release Overview**: [docs/RELEASE-Pre-A.md](docs/RELEASE-Pre-A.md)
 - **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md)
@@ -50,6 +51,19 @@ We gratefully acknowledge and pay tribute to the foundational design, photograph
    - Original pixels are never modified; `DCIM` memory cards are **100% write-protected** (reports and edit records redirect to `~/.photo-cull-gere/card-reports/`).
    - Automatically detects companion video clips (`.MOV / .MP4 / .BRAW / .R3D`) and archives them into `VIDEO/` via zero-space APFS `clonefile` during organization.
 5. **5 UI Languages**: `en`, `zh-CN`, `zh-TW`, `ja`, `ko` (1,114 verified strings each).
+
+---
+
+## Companion Plugin Module: `Photo-cull-GeRE-film` (Spectral Film Lab · GPLv3)
+
+Designed as a **process-isolated plugin module** (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`), **[`Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** (`PhotoCullFilm.app`, version **`1.0-beta-GeRE`**) brings physically based spectral film development powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** (Andrea Volpato) directly into `PhotocullGeRE` while keeping strict GPLv3 / proprietary isolation. See **[docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)** for full technical details.
+
+- **Zero-Config Dual-App Discovery**: Place `PhotocullGeRE.app` and `PhotoCullFilm.app` together in `/Applications` — `PhotocullGeRE` discovers the standalone plugin automatically via Protocol v1 (`plugin-manifest.json`), with zero CLI setup and zero code coupling.
+- **4-Stage Zero-Chroma-Noise Photochemical Engine**:
+  - **Pre-Film Metal GPU Luma-Guided RAW Chroma NR** (`0.278 s` on 50 MP `.ARW`, bit-exact luminance, `< 0.001` red/green edge bleed, compatible with `CIRAWFilter` + `lensfun`);
+  - **Pure Silver-Halide Negative Density Residual Grain** (`0%` grain chroma noise by default, optional `15–30%` physical 8 μm dye-cloud scatter, unified across Metal GPU & CPU float64 `darkroom`);
+  - **Chroma-Preserving Luminance Scanner Sharpening** (**`-68.2%`** chroma noise reduction on 50 MP Sony α1 II `.ARW`; `29/29` stub + `53/53` `--real` tests passed).
+- **Darkroom Productivity & `WKWebView` Reliability**: 20 film stocks + 8 print papers, 34 presets, `< 10 ms` 1440P embedded preview + sticky **"Develop (1440P)"**, Contact Sheet (`C`, `~0.36 s`), A/B Split (`\`), **Lock Meter** (eliminates burst exposure breathing), `4.9×` faster GPU `lensfun` grid cache, `316×` faster `.RW2` inspect (`4.23 ms`), 10-bit HEIF / Adaptive HDR HEIF export, `DCIM` zero-write protection, and server-side **`/api/view/sync`** ensuring full-resolution Loupe Viewer synchronization inside `PhotocullGeRE.app`.
 
 ---
 

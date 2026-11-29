@@ -143,10 +143,13 @@ Photo-cull-GeRE-src/
 - **Frontend `~1.2 ms · GPU` Pipeline (`gl-canvas.js`)**: Receives linear ProPhoto `RGBA16F` textures from `/api/edit/texture` and uploads `.cube` 3D LUTs as hardware 3D textures. Exposure, white balance, RAW highlight roll-off, radial lens vignette, monotonic cubic tone curves, 3D LUT interpolation, clipping zebras (`J`), and `sRGB Gamut Warning (G)` execute in a single fragment pass; offscreen FBOs render live current-photo previews across the LUT library.
 - **Backend MLX Metal Export (`accel_metal.py`)**: Keeps color matrices and active 3D LUT tensors resident in Metal memory, uploads `uint16` directly, and quantizes `uint8/uint16` on GPU before readback (`max Δ = 0.00027` vs CPU reference; `PSNR 53.8–57.2 dB`).
 
-### 4.4 Protocol v1.1 Cross-Process Plugin Architecture (Strict GPLv3 Isolation)
+### 4.4 Protocol v1.1 Cross-Process Plugin Architecture & `Photo-cull-GeRE-film` Module (Strict GPLv3 Isolation)
 
 - `Photo-cull-GeRE` contains **zero** `photo-cull-film` or `spektrafilm` imports or code.
-- Plugin discovery (`photo_cull/server/plugins.py`) merges:
+- **Discovery (`photo_cull/server/plugins.py`)** merges:
   1. User-registered manifests in `~/.photo-cull/plugins/*.json`;
   2. Generic Protocol v1 `.app` bundle auto-discovery scanning sibling directories of `PhotocullGeRE.app` and `/Applications/*.app/Contents/Resources/plugin-manifest.json` (with runtime binary validation and portable `~` path expansion).
-- Supports single-photo handoff (`open-plugin`), curated batch reel handoff (`POST /api/plugin/open_batch`), live dark/light theme & 5-language broadcast (`postMessage`), and cross-process memory coordination (`gere-busy.json`).
+- **Communication Contract**: Single-photo handoff (`open-plugin`), curated batch reel handoff (`POST /api/plugin/open_batch`), live dark/light theme & 5-language broadcast (`postMessage`), and cross-process memory coordination (`gere-busy.json`).
+- **Companion Film Lab Module (`Photo-cull-GeRE-film` / `PhotoCullFilm.app`, `1.0-beta-GeRE`, GPLv3)**:
+  - Powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) (Andrea Volpato) and building on `photo-cull-film 1.0-beta`, packaged as an independent self-contained `.app` (`film_desktop.py`, `libintl.8.dylib` `@loader_path` fix, `--selftest 9/9`).
+  - Implements a **4-stage zero-chroma-noise photochemical pipeline** (fused Metal GPU luma-guided RAW chroma NR `0.278 s`, pure silver-halide CMY negative density residual grain with optional 8 μm dye-cloud scatter, chroma-preserving luminance sharpening — `-68.2%` chroma noise on 50 MP `.ARW`), `< 10 ms` 1440P preview, GPU `_LENS_GRID_CACHE` (`4.9×`), `Lock Meter`, `DCIM` zero-write safety, and server-side **`GET/POST /api/view/sync`** for `WKWebView` cross-origin Loupe Viewer synchronization. See [docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md).
