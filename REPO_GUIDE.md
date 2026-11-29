@@ -1,12 +1,12 @@
 # Repository Guide (`Photo-cull-GeRE`)
 
-This private repository stores **documentation, architecture whitepapers, beta-testing records, and GitHub Release binaries** for **`PhotocullGeRE`** (`Photo-cull-GeRE`, macOS Apple Silicon).
+This public repository stores **documentation, architecture whitepapers, beta-testing records, and GitHub Release binaries** for **`PhotocullGeRE`** (`Photo-cull-GeRE`, macOS Apple Silicon).
 
 ## Repository Separation
 
 | Repository | Visibility | Purpose |
 | --- | :-: | --- |
-| **`Hastin-moe/Photo-cull-GeRE`** *(this repo)* | Private | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.). Contains **zero source code** and **zero secrets/passcodes**. |
+| **`Hastin-moe/Photo-cull-GeRE`** *(this repo)* | Public | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.). Contains **zero source code** and **zero secrets/passcodes**. |
 | **`Hastin-moe/Photo-cull-GeRE-src`** | Private | Complete `PhotocullGeRE` source code, 3D LUT assets, ONNX detection models, build scripts, and 18 automated test suites. |
 | **`Hastin-moe/Photo-cull-GeRE-film`** | Private (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app`), licensed under GNU GPL v3.0 or later. Strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
 
