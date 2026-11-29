@@ -8,7 +8,7 @@ This private repository stores **documentation, architecture whitepapers, beta-t
 | --- | :-: | --- |
 | **`Hastin-moe/Photo-cull-GeRE`** *(this repo)* | Private | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.). Contains **zero source code** and **zero secrets/passcodes**. |
 | **`Hastin-moe/Photo-cull-GeRE-src`** | Private | Complete `PhotocullGeRE` source code, 3D LUT assets, ONNX detection models, build scripts, and 18 automated test suites. |
-| **`Hastin-moe/photo-cull-film`** | Public (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app`), licensed under GNU GPL v3.0 or later. Strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
+| **`Hastin-moe/Photo-cull-GeRE-film`** | Private (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app`), licensed under GNU GPL v3.0 or later. Strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
 
 ## Directory Overview
 

@@ -23,7 +23,7 @@
 
 2. **Spring-Animated Flow Cards & Native Studio Review**:
    - Seamless state sharing between guided **Flow Cards** and the **Pro Sidebar**; supports both Social Quick Picks (8/16/32 frames) and 10-point Full Culling (Claude, ChatGPT, Gemini, Grok, DeepSeek, or local Ollama).
-   - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [photo-cull-film](https://github.com/Hastin-moe/photo-cull-film) (`⌘F`, GPLv3 process-isolated).
+   - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (`⌘F`, GPLv3 process-isolated).
 
 3. **WebGL2 60fps Floating-Point Darkroom & MLX Metal Export**:
    - `~1.2 ms · GPU` real-time `RGBA16F` linear ProPhoto shader pipeline with 18% neutral gray surround (`B`), highlight/shadow clipping zebras (`J`), **real-time `sRGB Gamut Warning (G)`**, live current-photo thumbnails for 39 built-in `.cube` 3D LUTs, and LRU instant photo switching (`0.10 ms` round-trip cache hit).
@@ -70,4 +70,4 @@ xattr -dr com.apple.quarantine /Applications/PhotocullGeRE.app
 
 `PhotocullGeRE` (`Photo-cull-GeRE`) is proprietary software (`Copyright (c) 2026 Hastin-moe. All rights reserved.`). See [LICENSE](LICENSE).
 
-The companion Film Lab (`photo-cull-film` / `PhotoCullFilm.app`) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full source availability at `https://github.com/Hastin-moe/photo-cull-film`.
+The companion Film Lab (`photo-cull-film` / `PhotoCullFilm.app`) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full source availability at `https://github.com/Hastin-moe/Photo-cull-GeRE-film`.
