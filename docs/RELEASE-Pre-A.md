@@ -3,11 +3,11 @@
 > **Pre-release (Apple Silicon macOS `arm64`, macOS 13+ / 14+ recommended).**
 > Current test build: **`Pre-A-GeRE-G2`** (no activation passcode required; available as Option A Full Bundle and Option B Lite Bundle).
 
-Starting from this milestone, versioning uses stage-based releases: **`Pre-A`** succeeds `1.9-beta` and includes all `1.9-beta` improvements alongside the full Apple Silicon heterogeneous `GeRE` architecture.
+Starting from this milestone, versioning uses stage-based releases: **`Pre-A`** succeeds `1.9-beta` and builds directly on the pioneering design and photography workflow of the original **[`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE)** project — preserving its 10-point culling rubric, hybrid Apple Vision + YuNet detection, Flow Cards UX, 5-language localization, and open GPLv3 plugin boundary (with Film Lab powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** by Andrea Volpato) while re-architecting the execution stack natively for Apple Silicon (`GeRE`).
 
 ---
 
-## Highlights
+## Highlights & Improvements Over Upstream `Photo-cull-RE`
 
 - **`Let's start` Unified Launch Experience**: Choose a photo folder once on launch and share it seamlessly across Culling, Film Lab (`⌘2`), and Darkroom Edit (`⌘3`), without failing on disconnected external drives.
 - **Native Studio Review & Burst Sync Compare**: Review all culled frames directly in native DOM (`G`/`S` collapsible bursts, `Space` 100% zoom directly to detected `focus_xy` eyes, `C` synchronized 2–4 frame burst zoom/pan, `1–9`/`0` rating, `X` reject) with live XMP sidecar sync.

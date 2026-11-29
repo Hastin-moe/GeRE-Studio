@@ -6,6 +6,20 @@
 
 ---
 
+## 0. Heritage & Engineering Evolution from `Photo-cull-RE`
+
+`PhotocullGeRE` (`Photo-cull-GeRE`) is built directly upon the product design, photography culling semantics, and open plugin contracts created by the original **[`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE)** project (and its companion **`photo-cull-film`**, powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** by Andrea Volpato).
+
+- **Faithfully Preserved from `Photo-cull-RE`**: 10-point local + Vision LLM scoring rubric, hybrid Apple Vision + OpenCV YuNet face/eye detection (`eye_warn = 0.56`), long-burst shortlisting, AI batch IDs, Lightroom-compatible XMP sidecars, `Let's start` & spring-animated Flow Cards, 5-language localization (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`), linear ProPhoto RGB color math, 39 built-in `.cube` 3D LUTs, and strict GPLv3 process isolation.
+- **Re-Architected for Apple Silicon**:
+  1. **Unified Runtime & Heterogeneous Scheduling**: Replaced Python 3.9 fixed CPU pools and subprocess memory polling with `CPython 3.13 + MLX Metal + PyObjC 13`, `photo_cull/hw/` (`S0–S3` adaptive profiles, `pthread` P/E-core QoS, `ctypes` `sysctlbyname` `vm_pressure`, `BoundedSemaphore(4)` ANE gating).
+  2. **High-Throughput Local Culling**: Replaced full-res PIL decode + 64× tile Laplacian + serial XMP writes with `2400px` `libjpeg-turbo` DCT / Quartz `ImageIO` decode, single-pass vectorized `cv2.Laplacian` (`2.56×`), `960px` YuNet hybrid backfill, 5,408-frame calibrated `_effective_blur()` eye-weighted burst selection, and 4-worker E-core XMP writes (**`2.17×–2.68×` end-to-end speedup**).
+  3. **Single-Port Gateway & Native Studio Review**: Consolidated dual-port servers and nested review iframes into one local origin (`/shell`, `/cull`, `/edit`, SSE `/api/events`, binary `/api/edit/texture`), added zero-chroma CIE $L^*$ darkroom UI, native DOM Studio Review (`Space` 100% `focus_xy` zoom, `C` 2–4 frame burst sync compare), `DCIM` 100% zero-write protection, and companion `VIDEO/` APFS `clonefile` archiving.
+  4. **GPU-First Darkroom & Metal Export**: Replaced server-side CPU slider renders (`35.2 ms`) and CPU-only export with a frontend WebGL2 `RGBA16F` shader (`~1.2 ms`, `sRGB Gamut Warning (G)`, live FBO LUT previews), `_open_lru` (`0.10 ms` switch), and MLX Metal striped export with direct `uint16` GPU upload & GPU-side quantization (`max Δ = 0.00027`, `PSNR 53.8–57.2 dB`).
+  5. **Zero-Config Dual-App GPLv3 Delivery**: Added generic Protocol v1 `.app` bundle auto-discovery (`PhotocullGeRE.app` + standalone `PhotoCullFilm.app` with 4-stage zero-chroma-noise photochemical pipeline and server-side `/api/view/sync` `WKWebView` Loupe sync).
+
+---
+
 ## 1. Design Philosophy & Architectural Boundaries
 
 1. **Apple Silicon Heterogeneous Scheduling (`S0` 8 GB M1 Baseline → `S3` Max/Ultra)**:

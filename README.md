@@ -11,33 +11,45 @@
 
 ---
 
+## Tribute & Lineage: Built on the Shoulders of `Photo-cull-RE`
+
+**`PhotocullGeRE` (`Photo-cull-GeRE`) is a parallel Apple Silicon architectural evolution of [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE).**
+
+We gratefully acknowledge and pay tribute to the foundational design, photography domain engineering, and product craft established by the original **`Photo-cull` / `Photo-cull-RE`** project:
+- **Core Culling Methodology & Contracts**: The 10-point local + Vision LLM scoring rubric, hybrid Apple Vision + OpenCV YuNet face/eye detection pipeline, real-world calibrated eye-sharpness threshold (`eye_warn = 0.56`), long-burst shortlisting, AI unified batch numbering (`AI<YYMMDD-HHMM>-<NNN>`), and Lightroom-compatible XMP star sidecar workflow.
+- **Signature Interaction & Localization Craft**: The welcoming `Let's start` folder gate, spring-animated frosted **Flow Cards** paired with the Pro Sidebar, 5-language localization (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`) with locale-matched output folders, and read-only `Check-Environment` diagnostics.
+- **Color Science & Open Plugin Ecosystem**: The linear ProPhoto RGB color pipeline, 39 built-in Fujifilm GFX & Leica Look sRGB 3D LUTs, and the clean **Protocol v1** process-isolation boundary separating the proprietary main app from the independent GPLv3 Film Lab (itself powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** by **Andrea Volpato**, and building directly upon the original `photo-cull-film 1.0-beta` Apple Silicon MLX port and Loupe Viewer).
+
+`PhotocullGeRE` intentionally preserves these proven UX patterns, scoring contracts, and file safety guarantees while re-architecting the underlying execution engine specifically for **Apple Silicon unified-memory hardware**.
+
+---
+
+## What Changed Under the Hood: `Photo-cull-RE` vs. `PhotocullGeRE`
+
+| Subsystem | Original `Photo-cull-RE` Baseline | `PhotocullGeRE` Implementation Improvements | Verified Impact (`photo-cull-bench`) |
+| --- | --- | --- | --- |
+| **Runtime & Hardware Scheduling** | Python 3.9 CPU-centric stack with fixed worker pools and subprocess memory polling | Native **CPython 3.13 + MLX Metal + PyObjC 13** with `photo_cull/hw/`: 4-tier adaptive profiling (**`S0` 8 GB M1 → `S3` 48 GB+ Max/Ultra**), `pthread` P-core (`USER_INITIATED`) vs. E-core (`UTILITY`) QoS routing, zero-subprocess `ctypes` `sysctlbyname` `vm_pressure` (`WARN` vs. `CRITICAL`), and `BoundedSemaphore(4)` ANE concurrency gating | Full-card culling **`2.17×–2.68×`** faster; per-worker RSS **`-28.8%` to `-39.5%`**; locked M1 8 GB `S0` baseline **`2.26×`** faster (`31.62 s → 13.98 s`) |
+| **Image Decoding & Focus Analysis** | Full-resolution PIL/LANCZOS decode, 64× per-tile `cv2.Laplacian` calls, `1600px` YuNet inference, serial XMP writes | Hardware-sized `FOCUS_SIDE = 2400px` decode (`libjpeg-turbo` 1/8 DCT for JPEG, Quartz `ImageIO` for HEIC/HEIF), OpenCV NEON SIMD `INTER_AREA`, **single-pass full-frame vectorized `cv2.Laplacian`** (`2.56×` faster, bit-exact math), `960px` YuNet hybrid backfill, **5,408-frame calibrated `_effective_blur()`** eye-weighted burst selection, 4-worker E-core parallel XMP writing, 500 MP cap & 0-byte cloud placeholder filtering | Sony α1 II 196×50.2 MP `.ARW`: **`24.29 s → 9.07 s` (`21.61 photos/s`)**; Leica M11 272×60.1 MP: **`22.30 s → 8.34 s`** (`979 MB` peak RSS); 60 MP JPG thumbnail `119.6 ms → 2.01 ms` |
+| **Gateway & Review Workspace** | Dual-port `cull` / `edit` local servers and nested review `iframe`s; warm-tinted `#f4f3ef` UI | **Single-port unified local gateway** serving `/shell`, `/cull`, `/edit`, SSE `/api/events`, and binary `/api/edit/texture` from one origin; **zero-chroma CIE $L^*$ neutral darkroom UI**; **Native DOM Studio Review** (`120`-frame progressive mount, `Space` 100% zoom onto detected `focus_xy` eyes, `C` synchronized 2–4 frame burst zoom/pan, neighbor prefetch, DIT companion `VIDEO/` APFS `clonefile` archiving, 100% zero-write `DCIM` protection) | Zero iframe nesting overhead; instant keyboard review & eye-focus verification; prevents accidental camera-card writes or missed video clips |
+| **Darkroom Editing & Export** | Server-side CPU preview re-render on slider drag, cold disk reload on photo switch, CPU striped full-res export | **WebGL2 `RGBA16F` linear ProPhoto GPU shader** (`gl-canvas.js`) with 18% neutral calibration gray (`B`), clipping zebras (`J`), real-time **`sRGB Gamut Warning (G)`**, offscreen FBO live LUT thumbnails, `_open_lru` + `_tex_cache`, and **MLX Metal striped export** with cached 3D LUT tensors, direct `uint16` GPU upload, and GPU-side quantization | Slider latency **`35.2 ms → ~1.2 ms` (`~29×`)**; 50 MP `.ARW` round-trip switch **`668.16 ms → 0.10 ms` (`6,682×`)**; 60.1 MP `.DNG` render kernel **`1,300 ms → 718.5 ms` (`1.81×`, `max Δ = 0.00027`, `PSNR 53.8–57.2 dB`)** |
+| **Film Lab & Dual-App Delivery (GPLv3)** | Manual CLI `.venv` registration; naive independent 3-channel RGB grain & RGB sharpening causing color speckle on high-ISO RAWs | **Protocol v1 `.app` bundle auto-discovery** (`PhotocullGeRE.app` + standalone `PhotoCullFilm.app` under GPLv3 Mere Aggregation, zero CLI setup); **4-stage zero-chroma-noise photochemical pipeline** (fused Metal GPU luma-guided RAW chroma NR + pure silver-halide CMY negative density residual grain + chroma-preserving luminance sharpening); 1440P `< 10 ms` preview + `Lock Meter` + `lensfun` GPU grid cache + server-side `/api/view/sync` fixing `WKWebView` Loupe Viewer | 50 MP `.ARW` film chroma noise **`-68.2%`** (`0.278 s` Metal RAW NR); Panasonic `.RW2` inspect **`316×`** faster (`1,337 ms → 4.23 ms`); `1440P` lens correction **`4.9×`** faster; zero-config dual-app handoff |
+
+---
+
 ## Key Capabilities
 
 1. **Apple Silicon Heterogeneous Engine (`S0` 8 GB M1 Baseline to `S3` Max/Ultra)**:
-   - Auto-profiles P/E CPU cores, Metal GPU cores, Apple Neural Engine (ANE), and unified memory (`~/.photo-cull-gere/hw-profile.json`) with dynamic `vm_pressure` gating via direct `sysctlbyname`.
-   - Combines `libjpeg-turbo` DCT + Quartz `ImageIO` hardware decoding, zero-re-encode Apple Vision ANE cascade (`BoundedSemaphore(4)`) + OpenCV YuNet `960px` fallback, single-pass vectorized Laplacian re-blur, and eye-sharpness burst selection calibrated on 5,408 real-world frames:
-     - **50.2 MP Sony α1 II `.ARW`** (196 frames): **`21.61 photos/s`** (`9.07 s` total, `2.68×` vs baseline).
-     - **60.1 MP Leica M11 `.DNG+.JPG`** (136 pairs / 272 files): **`8.34 s` total** (`2.67×` vs baseline), peak RSS stabilized at **`979 MB`**.
-     - **M1 8 GB (`S0`) baseline lock** (`workers=3`, `1.28 GB` budget): **`2.26×`** faster end-to-end with zero OOM or swap thrash.
-     - Supports up to **500 MP** pixel-shift images and gracefully skips 0-byte cloud placeholder files.
-
+   - Auto-profiles P/E CPU cores, Metal GPU cores, Apple Neural Engine (ANE), and unified memory (`~/.photo-cull-gere/hw-profile.json`) with dynamic `vm_pressure` gating.
+   - Supports up to **500 MP** pixel-shift images and gracefully skips 0-byte cloud placeholder files.
 2. **Spring-Animated Flow Cards & Native Studio Review**:
    - Seamless state sharing between guided **Flow Cards** and the **Pro Sidebar**; supports both Social Quick Picks (8/16/32 frames) and 10-point Full Culling (Claude, ChatGPT, Gemini, Grok, DeepSeek, or local Ollama).
    - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (`⌘F`, GPLv3 process-isolated).
-
 3. **WebGL2 60fps Floating-Point Darkroom & MLX Metal Export**:
-   - `~1.2 ms · GPU` real-time `RGBA16F` linear ProPhoto shader pipeline with 18% neutral gray surround (`B`), highlight/shadow clipping zebras (`J`), **real-time `sRGB Gamut Warning (G)`**, live current-photo thumbnails for 39 built-in `.cube` 3D LUTs, and LRU instant photo switching (`0.10 ms` round-trip cache hit).
-   - MLX Metal GPU striped full-resolution export with direct `uint16` upload and GPU-side quantization (`max Δ = 0.00027` vs CPU reference; `PSNR 53.8–57.2 dB`).
-
+   - `~1.2 ms · GPU` real-time `RGBA16F` linear ProPhoto shader pipeline with 18% neutral gray surround (`B`), highlight/shadow clipping zebras (`J`), **real-time `sRGB Gamut Warning (G)`**, live current-photo thumbnails for 39 built-in `.cube` 3D LUTs, and LRU instant photo switching (`0.10 ms` cache hit).
 4. **Zero-Write Camera Card (`DCIM`) Safety & Hybrid Video Archiving**:
    - Original pixels are never modified; `DCIM` memory cards are **100% write-protected** (reports and edit records redirect to `~/.photo-cull-gere/card-reports/`).
    - Automatically detects companion video clips (`.MOV / .MP4 / .BRAW / .R3D`) and archives them into `VIDEO/` via zero-space APFS `clonefile` during organization.
-
-5. **Protocol v1 Zero-Config Dual-App Film Lab Integration (GPLv3 Mere Aggregation)**:
-   - `PhotocullGeRE.app` automatically discovers standalone Protocol v1 `.app` plugin bundles (such as **`PhotoCullFilm.app`**, GPLv3) placed alongside it or in `/Applications`, launching them in an isolated process with zero code coupling.
-   - `photo-cull-film 1.0-beta-GeRE` features a 4-stage zero-chroma-noise photochemical pipeline (Metal GPU luma-guided RAW chroma NR, pure silver-halide CMY negative density grain with `0%` default chroma noise, and chroma-preserving luminance scanner sharpening — reducing 50 MP `.ARW` chroma noise by `68.2%`).
-
-6. **5 UI Languages**: `en`, `zh-CN`, `zh-TW`, `ja`, `ko` (1,114 verified strings each).
+5. **5 UI Languages**: `en`, `zh-CN`, `zh-TW`, `ja`, `ko` (1,114 verified strings each).
 
 ---
 
@@ -70,4 +82,4 @@ xattr -dr com.apple.quarantine /Applications/PhotocullGeRE.app
 
 `PhotocullGeRE` (`Photo-cull-GeRE`) is proprietary software (`Copyright (c) 2026 Hastin-moe. All rights reserved.`). See [LICENSE](LICENSE).
 
-The companion Film Lab (`photo-cull-film` / `PhotoCullFilm.app`) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full source availability at `https://github.com/Hastin-moe/Photo-cull-GeRE-film`.
+The companion Film Lab (`Photo-cull-GeRE-film` / `PhotoCullFilm.app`, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full source at `https://github.com/Hastin-moe/Photo-cull-GeRE-film`.
