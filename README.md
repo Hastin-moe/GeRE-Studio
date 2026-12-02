@@ -3,7 +3,8 @@
 **`PhotocullGeRE`** (`Photo-cull-GeRE`) is an Apple Silicon-native photography culling, DIT ingest, and real-time color grading studio built for **macOS 13+ (`arm64`, M1–M4)**. Powered by a unified single-port local gateway, it integrates **Local + Vision LLM Culling**, **Native Burst & Eye-Focus Review**, **WebGL2 60fps `RGBA16F` Darkroom Editing**, and **Protocol v1.1 Spectral Film Lab integration** into one zero-chroma neutral-gray workspace (`⌘1 / ⌘2 / ⌘3`).
 
 - **Architecture Whitepaper**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Film Lab Plugin Module (`1.0-beta-GeRE`)**: [docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)
+- **Film Lab Plugin Module (`1.0-beta-GeRE`)**: [docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md) · [`Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (macOS Metal + Windows CUDA [`win-cuda-port`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port))
+- **Windows 11 + NVIDIA CUDA Edition**: **[`Photo-cull-GeRE-for-win-release`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-release)** (Architecture, RTX Benchmarks & Porting Docs)
 - **Changelog & Benchmarks**: [CHANGELOG.md](CHANGELOG.md)
 - **Pre-A Release Overview**: [docs/RELEASE-Pre-A.md](docs/RELEASE-Pre-A.md)
 - **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md)

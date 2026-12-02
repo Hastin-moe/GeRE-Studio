@@ -6,9 +6,11 @@ This public repository stores **documentation, architecture whitepapers, beta-te
 
 | Repository | Visibility | Purpose |
 | --- | :-: | --- |
-| **`Hastin-moe/Photo-cull-GeRE`** *(this repo)* | Public | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.). Contains **zero source code** and **zero secrets/passcodes**. |
-| **`Hastin-moe/Photo-cull-GeRE-src`** | Private | Complete `PhotocullGeRE` source code, 3D LUT assets, ONNX detection models, build scripts, and 18 automated test suites. |
-| **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** | Public (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app`), licensed under GNU GPL v3.0 or later and strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
+| **[`Hastin-moe/Photo-cull-GeRE`](https://github.com/Hastin-moe/Photo-cull-GeRE)** *(this repo)* | Public | Public-facing English documentation, architecture specs, beta-testing logs, and GitHub Release binary archives (`Pre-A-GeRE-G2`, etc.) for macOS Apple Silicon. Contains **zero source code** and **zero secrets/passcodes**. |
+| **`Hastin-moe/Photo-cull-GeRE-src`** | Private | Complete macOS `PhotocullGeRE` source code, 3D LUT assets, ONNX detection models, build scripts, and 18 automated test suites. |
+| **[`Hastin-moe/Photo-cull-GeRE-for-win-release`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-release)** | Public | Windows 11 + NVIDIA CUDA edition documentation, architecture whitepaper, RTX multi-camera benchmark reports, porting guides, and future Windows Release archives. |
+| **`Hastin-moe/Photo-cull-GeRE-for-win-srs`** | Private | Windows 11 host compatibility layer (`win_host_compat/`), CUDA darkroom engine, environment bootstrap, and real-media benchmark source. |
+| **[`Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** | Public (GPLv3) | Independent spectral film lab plugin (`photo-cull-film` / `PhotoCullFilm.app` on macOS Metal + [`win-cuda-port`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port) on Windows NVIDIA CUDA), licensed under GNU GPL v3.0 or later and strictly process-isolated from `PhotocullGeRE` via Protocol v1.1. |
 
 ## Directory Overview
 
