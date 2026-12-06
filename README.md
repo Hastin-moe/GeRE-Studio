@@ -1,100 +1,65 @@
-# PhotocullGeRE
+# GeRE-Studio 跨平台摄影选片与数字暗房工作站
 
-**`PhotocullGeRE`** (`Photo-cull-GeRE`) is an Apple Silicon-native photography culling, DIT ingest, and real-time color grading studio built for **macOS 13+ (`arm64`, M1–M4)**. Powered by a unified single-port local gateway, it integrates **Local + Vision LLM Culling**, **Native Burst & Eye-Focus Review**, **WebGL2 60fps `RGBA16F` Darkroom Editing**, and **Protocol v1.1 Spectral Film Lab integration** into one zero-chroma neutral-gray workspace (`⌘1 / ⌘2 / ⌘3`).
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-- **Architecture Whitepaper**: [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Film Lab Plugin Module (`1.0-beta-GeRE`)**: [docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md) · [`Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (macOS Metal + Windows CUDA [`win-cuda-port`](https://github.com/Hastin-moe/Photo-cull-GeRE-film/tree/win-cuda-port))
-- **Windows 11 + NVIDIA CUDA Edition**: **[`Photo-cull-GeRE-for-win-release`](https://github.com/Hastin-moe/Photo-cull-GeRE-for-win-release)** (Architecture, RTX Benchmarks & Porting Docs)
-- **Changelog & Benchmarks**: [CHANGELOG.md](CHANGELOG.md)
-- **Pre-A Release Overview**: [docs/RELEASE-Pre-A.md](docs/RELEASE-Pre-A.md)
-- **Engineering Worklog**: [docs/WORKLOG.md](docs/WORKLOG.md)
-- **Beta Testing Materials**: [beta-testing/README.md](beta-testing/README.md)
-- **Repository Guide**: [REPO_GUIDE.md](REPO_GUIDE.md)
+**GeRE-Studio**（原 `Photo-cull-GeRE`）是面向 **macOS Apple Silicon（M1–M4，`MLX Metal` + `PyObjC`）** 与 **Windows 11（`NVIDIA CUDA` + `Edge WebView2`）** 统一架构设计的本机摄影工作站。通过单端口本地网关，将 **本地技术筛选 + 视觉大模型审美细评**、**连拍与人眼焦点原生审片**、**WebGL2 60fps `RGBA16F` 浮点数字暗房编辑**，以及通过公开协议协同的独立光谱胶片暗房 **[GeRE-Film](https://github.com/Hastin-moe/GeRE-Film)** 整合在同一套零色偏中性灰界面中（`⌘1 / ⌘2 / ⌘3` 或 `Ctrl+1 / 2 / 3` 一键切换，两边状态实时保留）：
 
----
+- **照片筛选与 DIT 入库**：先在本机离线完成焦点、运动模糊、曝光、人脸与闭眼检测（macOS 采用 Apple Vision ANE + 960px YuNet 混合回填；Windows 采用 ONNX Runtime CUDA 960px 并发池）及连拍/重拍分组，按 5,408 张实拍标定的「人眼锐度精彩帧权重」挑出最佳帧。入围照片可进一步交给 **Claude、ChatGPT、Gemini、Grok、DeepSeek** 或任意 OpenAI 兼容视觉模型（通义千问、Kimi、本地 Ollama 等）进行 **10 分制审美细评**（本地技术分最高 6 分，6 分以上由 AI 评定），自动折算星级与色标写入 Lightroom Classic / Capture One 兼容的 XMP。
+- **实时浮点数字暗房编辑**：基于 **WebGL2 `RGBA16F` 线性 ProPhoto RGB 着色器**实现 `~1.2 ms` 滑块实时响应，支持 18% 标准中性灰背景（`B`）、高光/暗部裁切斑马纹（`J`）、**实时 sRGB 色域超限警告（`G`）**、曲线/直方图/波形图监看、内置 39 款富士 GFX 与徕卡 Look `.cube` 3D LUT 实时小样预览，以及 Metal / NVRTC 融合 CUDA 全分辨率分条导出（JPEG / 16-bit TIFF）。
+- **独立光谱胶片暗房协同（`GeRE-Film`，GPLv3）**：独立进程运行的物理光谱胶片工作站（基于 [spektrafilm](https://github.com/andreavolpato/spektrafilm)），既可完全独立自启动（含 Modern 快冲、Classic 13 种真实胶片画幅装卷裁切与统一冲洗、4 条均分看片台），也可通过公开 `Protocol v1.1+` 接收主程序一键送入的精选卷轴（`⌘F`）。
 
-## Tribute & Lineage: Built on the Shoulders of `Photo-cull-RE`
+**界面与文档语言**：**简体中文、繁體中文、English、日本語、한국어** 五种语言完整覆盖（1,114 条界面词条逐一校验，右上角一键切换，所有生成的报告与整理输出目录名均跟随所选语言）。
 
-**`PhotocullGeRE` (`Photo-cull-GeRE`) is a parallel Apple Silicon architectural evolution of [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE).**
-
-We gratefully acknowledge and pay tribute to the foundational design, photography domain engineering, and product craft established by the original **`Photo-cull` / `Photo-cull-RE`** project:
-- **Core Culling Methodology & Contracts**: The 10-point local + Vision LLM scoring rubric, hybrid Apple Vision + OpenCV YuNet face/eye detection pipeline, real-world calibrated eye-sharpness threshold (`eye_warn = 0.56`), long-burst shortlisting, AI unified batch numbering (`AI<YYMMDD-HHMM>-<NNN>`), and Lightroom-compatible XMP star sidecar workflow.
-- **Signature Interaction & Localization Craft**: The welcoming `Let's start` folder gate, spring-animated frosted **Flow Cards** paired with the Pro Sidebar, 5-language localization (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`) with locale-matched output folders, and read-only `Check-Environment` diagnostics.
-- **Color Science & Open Plugin Ecosystem**: The linear ProPhoto RGB color pipeline, 39 built-in Fujifilm GFX & Leica Look sRGB 3D LUTs, and the clean **Protocol v1** process-isolation boundary separating the proprietary main app from the independent GPLv3 Film Lab (itself powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** by **Andrea Volpato**, and building directly upon the original `photo-cull-film 1.0-beta` Apple Silicon MLX port and Loupe Viewer).
-
-`PhotocullGeRE` intentionally preserves these proven UX patterns, scoring contracts, and file safety guarantees while re-architecting the underlying execution engine specifically for **Apple Silicon unified-memory hardware**.
+**安全保证**
+- **原图像素永远不会被修改**：RAW 星级写入同名 `.xmp` 边车文件；JPEG 仅更新元数据段并逐字节校验图像数据，任何不一致立即放弃写入；首次修改第三方 XMP 前自动备份 `.xmp.cull-bak`。
+- **相机存储卡（`DCIM`）100% 零写入保护**：直插 SD / CFexpress 卡审片时，报告与编辑记录自动重定向至本机 `~/.photo-cull-gere/card-reports/`，绝不向存储卡写入任何字节；伴随视频（`.MOV / .MP4 / .BRAW / .R3D`）整理时在 macOS 通过 APFS `clonefile` 零额外空间归档至 `VIDEO/`。
+- **安全删除与复制优先**：「删除」仅移入系统废纸篓/回收站可随时恢复；整理输出默认为「复制」，不动原片目录。
 
 ---
 
-## What Changed Under the Hood: `Photo-cull-RE` vs. `PhotocullGeRE`
+## 致敬与架构演进：站在 `Photo-cull-RE` 的肩膀上
 
-| Subsystem | Original `Photo-cull-RE` Baseline | `PhotocullGeRE` Implementation Improvements | Verified Impact (`photo-cull-bench`) |
-| --- | --- | --- | --- |
-| **Runtime & Hardware Scheduling** | Python 3.9 CPU-centric stack with fixed worker pools and subprocess memory polling | Native **CPython 3.13 + MLX Metal + PyObjC 13** with `photo_cull/hw/`: 4-tier adaptive profiling (**`S0` 8 GB M1 → `S3` 48 GB+ Max/Ultra**), `pthread` P-core (`USER_INITIATED`) vs. E-core (`UTILITY`) QoS routing, zero-subprocess `ctypes` `sysctlbyname` `vm_pressure` (`WARN` vs. `CRITICAL`), and `BoundedSemaphore(4)` ANE concurrency gating | Full-card culling **`2.17×–2.68×`** faster; per-worker RSS **`-28.8%` to `-39.5%`**; locked M1 8 GB `S0` baseline **`2.26×`** faster (`31.62 s → 13.98 s`) |
-| **Image Decoding & Focus Analysis** | Full-resolution PIL/LANCZOS decode, 64× per-tile `cv2.Laplacian` calls, `1600px` YuNet inference, serial XMP writes | Hardware-sized `FOCUS_SIDE = 2400px` decode (`libjpeg-turbo` 1/8 DCT for JPEG, Quartz `ImageIO` for HEIC/HEIF), OpenCV NEON SIMD `INTER_AREA`, **single-pass full-frame vectorized `cv2.Laplacian`** (`2.56×` faster, bit-exact math), `960px` YuNet hybrid backfill, **5,408-frame calibrated `_effective_blur()`** eye-weighted burst selection, 4-worker E-core parallel XMP writing, 500 MP cap & 0-byte cloud placeholder filtering | Sony α1 II 196×50.2 MP `.ARW`: **`24.29 s → 9.07 s` (`21.61 photos/s`)**; Leica M11 272×60.1 MP: **`22.30 s → 8.34 s`** (`979 MB` peak RSS); 60 MP JPG thumbnail `119.6 ms → 2.01 ms` |
-| **Gateway & Review Workspace** | Dual-port `cull` / `edit` local servers and nested review `iframe`s; warm-tinted `#f4f3ef` UI | **Single-port unified local gateway** serving `/shell`, `/cull`, `/edit`, SSE `/api/events`, and binary `/api/edit/texture` from one origin; **zero-chroma CIE $L^*$ neutral darkroom UI**; **Native DOM Studio Review** (`120`-frame progressive mount, `Space` 100% zoom onto detected `focus_xy` eyes, `C` synchronized 2–4 frame burst zoom/pan, neighbor prefetch, DIT companion `VIDEO/` APFS `clonefile` archiving, 100% zero-write `DCIM` protection) | Zero iframe nesting overhead; instant keyboard review & eye-focus verification; prevents accidental camera-card writes or missed video clips |
-| **Darkroom Editing & Export** | Server-side CPU preview re-render on slider drag, cold disk reload on photo switch, CPU striped full-res export | **WebGL2 `RGBA16F` linear ProPhoto GPU shader** (`gl-canvas.js`) with 18% neutral calibration gray (`B`), clipping zebras (`J`), real-time **`sRGB Gamut Warning (G)`**, offscreen FBO live LUT thumbnails, `_open_lru` + `_tex_cache`, and **MLX Metal striped export** with cached 3D LUT tensors, direct `uint16` GPU upload, and GPU-side quantization | Slider latency **`35.2 ms → ~1.2 ms` (`~29×`)**; 50 MP `.ARW` round-trip switch **`668.16 ms → 0.10 ms` (`6,682×`)**; 60.1 MP `.DNG` render kernel **`1,300 ms → 718.5 ms` (`1.81×`, `max Δ = 0.00027`, `PSNR 53.8–57.2 dB`)** |
-| **Film Lab & Dual-App Delivery (GPLv3)** | Manual CLI `.venv` registration; naive independent 3-channel RGB grain & RGB sharpening causing color speckle on high-ISO RAWs | **Protocol v1 `.app` bundle auto-discovery** (`PhotocullGeRE.app` + standalone `PhotoCullFilm.app` under GPLv3 Mere Aggregation, zero CLI setup); **4-stage zero-chroma-noise photochemical pipeline** (fused Metal GPU luma-guided RAW chroma NR + pure silver-halide CMY negative density residual grain + chroma-preserving luminance sharpening); 1440P `< 10 ms` preview + `Lock Meter` + `lensfun` GPU grid cache + server-side `/api/view/sync` fixing `WKWebView` Loupe Viewer | 50 MP `.ARW` film chroma noise **`-68.2%`** (`0.278 s` Metal RAW NR); Panasonic `.RW2` inspect **`316×`** faster (`1,337 ms → 4.23 ms`); `1440P` lens correction **`4.9×`** faster; zero-config dual-app handoff |
+**`GeRE-Studio` 是 [`Photo-cull-RE`](https://github.com/Hastin-moe/Photo-cull-RE) 在异构硬件加速（Apple Silicon 统一内存与 NVIDIA CUDA）方向上的并行架构演进。** 我们完整继承并致敬 `Photo-cull-RE` 确立的 10 分制筛选标准、5,408 帧人眼阈值标定（`eye_warn = 0.56`）、`Let's start` 与弹性流式卡片交互、五语本地化规范、线性 ProPhoto 色彩管线与 GPLv3 插件隔离边界，并在底层执行引擎上完成了硬件级重构：
 
----
-
-## Key Capabilities
-
-1. **Apple Silicon Heterogeneous Engine (`S0` 8 GB M1 Baseline to `S3` Max/Ultra)**:
-   - Auto-profiles P/E CPU cores, Metal GPU cores, Apple Neural Engine (ANE), and unified memory (`~/.photo-cull-gere/hw-profile.json`) with dynamic `vm_pressure` gating.
-   - Supports up to **500 MP** pixel-shift images and gracefully skips 0-byte cloud placeholder files.
-2. **Spring-Animated Flow Cards & Native Studio Review**:
-   - Seamless state sharing between guided **Flow Cards** and the **Pro Sidebar**; supports both Social Quick Picks (8/16/32 frames) and 10-point Full Culling (Claude, ChatGPT, Gemini, Grok, DeepSeek, or local Ollama).
-   - Native DOM review workspace with collapsible burst stacks (`G`/`S`), **one-key `Space` 100% zoom directly to detected eye coordinates (`focus_xy`)**, **synchronized 2–4 frame burst zoom/pan comparison (`C`)**, and one-click batch send to [Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film) (`⌘F`, open-source GPLv3 process-isolated plugin).
-3. **WebGL2 60fps Floating-Point Darkroom & MLX Metal Export**:
-   - `~1.2 ms · GPU` real-time `RGBA16F` linear ProPhoto shader pipeline with 18% neutral gray surround (`B`), highlight/shadow clipping zebras (`J`), **real-time `sRGB Gamut Warning (G)`**, live current-photo thumbnails for 39 built-in `.cube` 3D LUTs, and LRU instant photo switching (`0.10 ms` cache hit).
-4. **Zero-Write Camera Card (`DCIM`) Safety & Hybrid Video Archiving**:
-   - Original pixels are never modified; `DCIM` memory cards are **100% write-protected** (reports and edit records redirect to `~/.photo-cull-gere/card-reports/`).
-   - Automatically detects companion video clips (`.MOV / .MP4 / .BRAW / .R3D`) and archives them into `VIDEO/` via zero-space APFS `clonefile` during organization.
-5. **5 UI Languages**: `en`, `zh-CN`, `zh-TW`, `ja`, `ko` (1,114 verified strings each).
+| 子系统 | `Photo-cull-RE` 基线 | `GeRE-Studio`（macOS Metal + Windows CUDA）升级 | 实测验证收益 |
+| :--- | :--- | :--- | :--- |
+| **异构硬件调度** | Python 3.9 固定 CPU 池 | CPython 3.13 + 自适应硬件分档（Mac `S0–S3` P/E 核 QoS + `vm_pressure`；Win `W0–W3` 大小核掩码 + 显存感知） | 整卡选片提速 **`2.17×–2.68×`**，8GB M1 `S0` 锁频提速 **`2.26×`**，内存降低 **`29%–40%`** |
+| **高速解码与对焦分析** | 全尺寸 PIL 解码 + 64 格循环拉普拉斯 | `libjpeg-turbo` DCT / Quartz ImageIO 定长解码 + 单次全帧向量化 `cv2.Laplacian` + 960px 并发人脸检测 | 索尼 α1 II 196×50MP `.ARW` **`9.07 s`（`21.6 张/秒`）**；Win i9+RTX 4090 913 张原片 **`31.46 s`（`29.0 张/秒`）** |
+| **网关与原生审片台** | 双端口服务 + 嵌套 `iframe` | 单端口统一本地网关 + 零色偏 CIE $L^*$ 暗房 + 原生 DOM 审片（`Space` 直达检测人眼 100% 放大，`C` 2–4 张连拍同步缩放比对） | 零 iframe 额外开销，秒级键盘审片与对焦核验 |
+| **浮点暗房与 GPU 导出** | 拖动滑块走 CPU 渲染（`35.2 ms`） | WebGL2 `RGBA16F` 实时着色器（**`~1.2 ms`**）+ LRU `0.10 ms` 切图 + Mac MLX Metal / Win 融合 NVRTC CUDA 全尺寸导出 | 滑块提速 **`~29×`**；徕卡 60.4MP `.DNG` CUDA 导出 **`102.4 ms`**（`PSNR 107.1 dB`），Metal 导出 **`718.5 ms`** |
+| **独立胶片暗房 (`GeRE-Film`)** | 手工注册 `.venv`、串行冲印 | 独立 `GeRE-Film` 2.0（`<50ms` 极速自启动、Metal+CUDA 统一 HAL、Classic 13 画幅、4 条看片台、3 阶段并发冲印罐） | 冷启动提速 **`200.8×`**，50MP RAW 胶片彩噪降低 **`-68.2%`** |
 
 ---
 
-## Companion Plugin Module: `Photo-cull-GeRE-film` (Spectral Film Lab · Public GPLv3)
+## 下载与快速安装（macOS Apple Silicon `Pre-A-GeRE-G2`）
 
-Designed as a **process-isolated plugin module** (`⌘1 Cull → ⌘2 Film Lab → ⌘3 Edit`), **[`Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** (`PhotoCullFilm.app`, version **`1.0-beta-GeRE`**) brings physically based spectral film development powered by **[`spektrafilm`](https://github.com/andreavolpato/spektrafilm)** (Andrea Volpato) directly into `PhotocullGeRE` while keeping strict GPLv3 / proprietary isolation. The complete GPLv3 source code is publicly available at **[github.com/Hastin-moe/Photo-cull-GeRE-film](https://github.com/Hastin-moe/Photo-cull-GeRE-film)** (and also bundled in Release Option B's `photo-cull-film-plugin-GPLv3/`). See **[docs/FILM_LAB_MODULE.md](docs/FILM_LAB_MODULE.md)** for full technical details.
+前往本仓库 **GitHub Releases (`Pre-A-GeRE-G2`)** 下载：
 
-- **Zero-Config Dual-App Discovery**: Place `PhotocullGeRE.app` and `PhotoCullFilm.app` together in `/Applications` — `PhotocullGeRE` discovers the standalone plugin automatically via Protocol v1 (`plugin-manifest.json`), with zero CLI setup and zero code coupling.
-- **4-Stage Zero-Chroma-Noise Photochemical Engine**:
-  - **Pre-Film Metal GPU Luma-Guided RAW Chroma NR** (`0.278 s` on 50 MP `.ARW`, bit-exact luminance, `< 0.001` red/green edge bleed, compatible with `CIRAWFilter` + `lensfun`);
-  - **Pure Silver-Halide Negative Density Residual Grain** (`0%` grain chroma noise by default, optional `15–30%` physical 8 μm dye-cloud scatter, unified across Metal GPU & CPU float64 `darkroom`);
-  - **Chroma-Preserving Luminance Scanner Sharpening** (**`-68.2%`** chroma noise reduction on 50 MP Sony α1 II `.ARW`; `29/29` stub + `53/53` `--real` tests passed).
-- **Darkroom Productivity & `WKWebView` Reliability**: 20 film stocks + 8 print papers, 34 presets, `< 10 ms` 1440P embedded preview + sticky **"Develop (1440P)"**, Contact Sheet (`C`, `~0.36 s`), A/B Split (`\`), **Lock Meter** (eliminates burst exposure breathing), `4.9×` faster GPU `lensfun` grid cache, `316×` faster `.RW2` inspect (`4.23 ms`), 10-bit HEIF / Adaptive HDR HEIF export, `DCIM` zero-write protection, and server-side **`/api/view/sync`** ensuring full-resolution Loupe Viewer synchronization inside `PhotocullGeRE.app`.
+1. **完整即用包（推荐）** `PhotocullGeRE-Pre-A-G2-Full-macOS-arm64.zip`：内含主程序 `PhotocullGeRE.app` + 独立胶片暗房应用（内置 Python 3.13、`spektrafilm`、MLX Metal、`lensfun`），拖入 `/Applications` 即用。
+2. **轻量包** `PhotocullGeRE-Pre-A-G2-Lite-macOS-arm64.zip`：含主程序 `PhotocullGeRE.app` 与环境检查脚本，体积更小。
 
----
-
-## Pre-A G2 Download & Quick Install (macOS Apple Silicon)
-
-Download from **GitHub Releases (`Pre-A-GeRE-G2`)** — choose one of two packages:
-
-| Package | Contents | Best For |
-| --- | --- | --- |
-| **Option A · Full Bundle (Recommended)** (`PhotocullGeRE-Pre-A-G2-Full-macOS-arm64.zip`) | `PhotocullGeRE.app` + standalone `PhotoCullFilm.app` (GPLv3, bundled Python 3.13, `spektrafilm`, MLX Metal, `lensfun`) + `Check-Environment.command` | Zero-CLI, drag-and-drop immediate use |
-| **Option B · Lite + Optional Source** (`PhotocullGeRE-Pre-A-G2-Lite-macOS-arm64.zip`) | `PhotocullGeRE.app` + `Check-Environment.command` + optional `photo-cull-film-plugin-GPLv3/` source folder | Smaller download; install Film Lab later if desired |
-
-### First-Launch Gatekeeper Approval (Unsigned Pre-A Build)
-
-Drag `PhotocullGeRE.app` (and `PhotoCullFilm.app` for Option A) into `/Applications`, then run once in Terminal:
-
+首次打开未签名测试包前，请在终端执行一次放行命令：
 ```bash
-# Option A (Full Bundle)
 xattr -dr com.apple.quarantine /Applications/PhotocullGeRE.app /Applications/PhotoCullFilm.app
-
-# Option B (Lite Bundle)
-xattr -dr com.apple.quarantine /Applications/PhotocullGeRE.app
 ```
 
-> **Note**: Pre-A G2 is a **no-passcode test build** for Apple Silicon Macs (`macOS 13+`, `macOS 14+` recommended). Settings and logs live in `~/.photo-cull-gere/` and do not interfere with any legacy installation.
+> Windows 11 + NVIDIA CUDA 版本的详细硬件基准、架构映射与部署指南请见 **[`Hastin-moe/GeRE-Studio-Win`](https://github.com/Hastin-moe/GeRE-Studio-Win)**。
 
 ---
 
-## License
+## GeRE-Studio 家族仓库与文档索引
 
-`PhotocullGeRE` (`Photo-cull-GeRE`) is proprietary software (`Copyright (c) 2026 Hastin-moe. All rights reserved.`). See [LICENSE](LICENSE).
+| 仓库 | 定位说明 | 可见性 | 许可协议 |
+| :--- | :--- | :---: | :---: |
+| **[`Hastin-moe/GeRE-Studio`](https://github.com/Hastin-moe/GeRE-Studio)** *(本仓库)* | **跨平台（macOS + Windows）统一文档、架构白皮书与发布总枢纽** | Public | 专有许可 |
+| [`Hastin-moe/GeRE-Studio-Core`](https://github.com/Hastin-moe/GeRE-Studio-Core) | 主程序统一跨平台私有核心源码仓 | Private | 专有许可 |
+| [`Hastin-moe/GeRE-Studio-Win`](https://github.com/Hastin-moe/GeRE-Studio-Win) | Windows 11 + NVIDIA CUDA 专项文档、多机身基准测试与过渡发布仓 | Public | 专有许可 |
+| [`Hastin-moe/GeRE-Studio-Win-Core`](https://github.com/Hastin-moe/GeRE-Studio-Win-Core) | Windows 过渡期私有适配源码仓（逐步并入 `GeRE-Studio-Core`） | Private | 专有许可 |
+| [`Hastin-moe/GeRE-Film`](https://github.com/Hastin-moe/GeRE-Film) | 独立自启动物理光谱胶片暗房工作站（Modern + Classic 13 画幅 + 4 条看片台） | Private | **GPL-3.0-or-later** |
+| [`Hastin-moe/GeRE-Film-Legacy`](https://github.com/Hastin-moe/GeRE-Film-Legacy) | 早期插件模式公开历史归档仓（原 `Photo-cull-GeRE-film`） | Public | **GPL-3.0-or-later** |
 
-The companion Film Lab (`Photo-cull-GeRE-film` / `PhotoCullFilm.app`, powered by [`spektrafilm`](https://github.com/andreavolpato/spektrafilm) by Andrea Volpato) is an independent program licensed under **GNU GPL v3.0 or later** and is distributed strictly under GPLv3 Mere Aggregation with full public source code at [`https://github.com/Hastin-moe/Photo-cull-GeRE-film`](https://github.com/Hastin-moe/Photo-cull-GeRE-film).
+- [仓库说明](仓库说明.md) · [系统架构白皮书 (`ARCHITECTURE.md`)](ARCHITECTURE.md) · [更新日志 (`CHANGELOG.md`)](CHANGELOG.md) · [Pre-A 发布说明 (`docs/RELEASE-Pre-A.md`)](docs/RELEASE-Pre-A.md) · [胶片模块协议说明 (`docs/FILM_LAB_MODULE.md`)](docs/FILM_LAB_MODULE.md) · [工程记录 (`docs/WORKLOG.md`)](docs/WORKLOG.md)
+
+## 许可证
+
+`GeRE-Studio` 主程序为专有软件（`Copyright (c) 2026 Hastin-moe. All rights reserved.`，见 [LICENSE](LICENSE)）。配套胶片暗房（`GeRE-Film` / `GeRE-Film-Legacy`，底层光谱模型由 Andrea Volpato 的 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 驱动）为完全独立的 **GNU GPL v3.0 or later** 开源程序，随分发包并列提供时严格遵循 GPLv3 聚合分发（Mere Aggregation）条款。
